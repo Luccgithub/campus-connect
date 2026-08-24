@@ -1,9 +1,117 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import CampusCard from '../components/CampusCard';
 import { campusActivities } from '../data/campusActivities';
-// STEP 9:
-// Your instructor will tell you when to use this file.
-// At the final refactor, paste the completed screen code from README.md here.
+
 export default function HomeScreen() {
-  return null;
+  const [selectedActivity, setSelectedActivity] = useState(null);
+
+  return (
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.contentContainer}
+    >
+      <StatusBar style="light" />
+
+      <View style={styles.hero}>
+        <Text style={styles.kicker}>CAMPUS LIFE, ONE TAP AWAY</Text>
+        <Text style={styles.title}>Campus Connect</Text>
+        <Text style={styles.subtitle}>Your campus. Your day. Your way.</Text>
+      </View>
+
+      <Text style={styles.sectionTitle}>What's Happening?</Text>
+
+      {campusActivities.map((activity) => (
+        <CampusCard
+          key={activity.id}
+          emoji={activity.emoji}
+          title={activity.title}
+          description={activity.description}
+          status={activity.status}
+          accent={activity.accent}
+          isSelected={selectedActivity === activity.title}
+          onPress={() => setSelectedActivity(activity.title)}
+        />
+      ))}
+
+      <View style={styles.selectionPanel}>
+        <Text style={styles.selectionLabel}>YOUR PICK</Text>
+
+        <Text style={styles.selectionText}>
+          {selectedActivity
+            ? `You're checking out: ${selectedActivity}`
+            : "Pick a campus activity to see what you're checking out."}
+        </Text>
+      </View>
+    </ScrollView>
+  );
 }
+
+const styles = StyleSheet.create({
+  screen: {
+    backgroundColor: '#0B1020',
+  },
+
+  contentContainer: {
+    padding: 24,
+    paddingBottom: 48,
+  },
+
+  hero: {
+    backgroundColor: '#5B4BFF',
+    borderRadius: 26,
+    padding: 24,
+    marginBottom: 24,
+  },
+
+  kicker: {
+    color: '#C9C4FF',
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 1.5,
+  },
+
+  title: {
+    color: '#FFFFFF',
+    fontSize: 38,
+    fontWeight: '900',
+    marginTop: 8,
+  },
+
+  subtitle: {
+    color: '#F2F0FF',
+    fontSize: 17,
+    marginTop: 8,
+  },
+
+  sectionTitle: {
+    color: '#FFFFFF',
+    fontSize: 28,
+    fontWeight: '900',
+    marginBottom: 16,
+  },
+
+  selectionPanel: {
+    backgroundColor: '#10172A',
+    borderColor: '#2A3357',
+    borderRadius: 22,
+    borderWidth: 1,
+    marginTop: 8,
+    padding: 20,
+  },
+
+  selectionLabel: {
+    color: '#8B5CF6',
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 1.3,
+  },
+
+  selectionText: {
+    color: '#AEB8D4',
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 8,
+  },
+});
