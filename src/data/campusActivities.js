@@ -23,5 +23,12 @@ export const campusActivities = [
     status: 'GET FOOD',
     accent: '#FB923C',
   },
-  
+  {
+    id: '4',
+    emoji: '🎬',
+    title: 'Movie Night',
+    description: 'Watch movies and hang out with other students on campus.',
+    status: 'TONIGHT',
+    accent: '#F472B6',
+  },
 ];
