@@ -23,4 +23,5 @@ export const campusActivities = [
     status: 'GET FOOD',
     accent: '#FB923C',
   },
+  
 ];
